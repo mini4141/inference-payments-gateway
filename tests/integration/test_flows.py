@@ -4,7 +4,6 @@ import os
 import uuid
 
 import httpx
-import pytest
 from aiokafka import AIOKafkaConsumer
 
 from conftest import artifact
@@ -80,7 +79,7 @@ async def test_replay_100_times_gives_one_row_and_one_event(client):
     assert len(ledger["rows"]) == 1
     assert ledger["events_for_key"] == 1
 
-    lines = [f"idempotency key: {key}", f"requests sent: 100", f"accepted as new: {created}", f"answered as duplicate: {duplicates}",
+    lines = [f"idempotency key: {key}", "requests sent: 100", f"accepted as new: {created}", f"answered as duplicate: {duplicates}",
              f"ledger rows for key: {len(ledger['rows'])}", f"outbox events for key: {ledger['events_for_key']}"]
     if KAFKA:
         events = await kafka_messages_for(key)
