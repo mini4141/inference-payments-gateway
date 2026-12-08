@@ -25,9 +25,9 @@ Each row is a requirement found in the mapped jobs, in generic words (no company
 | pytest unit and integration tests | `tests/` | `tests/pytest.xml` |
 | Docker, CI/CD, Kubernetes | Dockerfiles, Helm chart, Actions | `phase2-cloud/logs/kubectl.txt` |
 | Legacy PHP/Perl read and migrate to Python | `legacy/`, `gateway/rules.py` | `logs/legacy-compare.txt` |
-| ML inference API, Terraform, GCP | `services/inference`, `infra/` | `phase2-cloud/resources.txt` |
+| ML inference API, Terraform, AWS | `services/inference`, `infra/` | `phase2-cloud/resources.txt` |
 
-Mapped jobs (internal, kept out of the repo): 4, 5, 2, 27. Headline items: FastAPI + AsyncIO, MySQL/Postgres, Kafka/Redis, Terraform on GCP, ML inference endpoint.
+Mapped jobs (internal, kept out of the repo): 4, 5, 2, 27. Headline items: FastAPI + AsyncIO, MySQL/Postgres, Kafka/Redis, Terraform on AWS, ML inference endpoint.
 
 ## 3. Architecture
 
@@ -51,7 +51,7 @@ services/gateway/      FastAPI app, outbox, callbacks
 services/inference/    model training + serving
 legacy/                sample PHP and Perl scripts
 migrations/            Alembic (mysql, postgres)
-infra/                 Terraform (GKE, Cloud SQL, Memorystore, registry)
+infra/                 Terraform (EKS, RDS, ElastiCache, ECR)
 deploy/helm/           Helm chart
 scripts/  docs/  tests/  proof/
 ```
@@ -104,15 +104,15 @@ Docker Compose runs the gateway, inference, MySQL, Postgres, Redis and Redpanda.
 - [ ] `logs/`: output of the headline check and each requirement log named in §2
 - [ ] `screenshots/01-...png` onward: one per screenshot named in §2, named NN-what-it-shows
 
-## 10. Phase 2: Cloud (GCP)
+## 10. Phase 2: Cloud (AWS)
 
-| Local | GCP |
+| Local | AWS |
 |---|---|
-| Compose services | GKE Autopilot (Helm) or Cloud Run |
-| MySQL / Postgres containers | Cloud SQL MySQL and Postgres |
-| Redis | Memorystore |
-| Redpanda | Pub/Sub or Managed Kafka (kept behind the same producer interface; log the choice) |
-| local images | Artifact Registry |
+| Compose services | EKS (Helm) |
+| MySQL / Postgres containers | RDS MySQL and RDS Postgres |
+| Redis | ElastiCache Redis |
+| Redpanda | Redpanda pod on EKS (or MSK Serverless if the cost is acceptable; log the choice) |
+| local images | ECR |
 
 `scripts/deploy.sh`:
 1. `terraform apply` in `infra/`
@@ -125,7 +125,7 @@ Docker Compose runs the gateway, inference, MySQL, Postgres, Redis and Redpanda.
 
 ## 11. Phase 3: Destroy
 
-Run `scripts/destroy.sh` (scale workloads to 0 and empty Artifact Registry, then `terraform destroy`). `verify-destroyed.sh` checks for no Cloud SQL instances, GKE clusters, Memorystore, Cloud Run services and Artifact Registry repos.
+Run `scripts/destroy.sh` (scale workloads to 0 and empty ECR and S3, then `terraform destroy`). `verify-destroyed.sh` checks for no EKS clusters, load balancers, EBS volumes, RDS instances, ElastiCache, ECR and S3.
 
 ## 12. Out of scope
 
