@@ -1,0 +1,75 @@
+# Deployed AWS resources (account id redacted)
+
+## Terraform state
+data.aws_availability_zones.available
+data.aws_iam_policy_document.eks_assume
+data.aws_iam_policy_document.node_assume
+aws_cloudwatch_log_group.eks
+aws_db_instance.mysql
+aws_db_instance.postgres
+aws_db_subnet_group.this
+aws_ecr_repository.gateway
+aws_ecr_repository.inference
+aws_eks_cluster.this
+aws_eks_node_group.this
+aws_elasticache_cluster.redis
+aws_elasticache_subnet_group.this
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_internet_gateway.this
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.artifacts
+aws_security_group.data
+aws_subnet.private[0]
+aws_subnet.private[1]
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.this
+random_id.bucket
+random_password.mysql
+random_password.postgres
+
+## EKS
+----------------------------------
+|         DescribeCluster        |
++---------+----------+-----------+
+|  name   | status   |  version  |
++---------+----------+-----------+
+|  ipg-eks|  ACTIVE  |  1.35     |
++---------+----------+-----------+
+
+## RDS
+--------------------------------------------------------------------------------
+|                              DescribeDBInstances                             |
++--------------+-----------+---------------+---------+-------------+-----------+
+|     class    |  engine   |      id       | public  |   status    |  version  |
++--------------+-----------+---------------+---------+-------------+-----------+
+|  db.t4g.micro|  mysql    |  ipg-mysql    |  False  |  available  |  8.4.11   |
+|  db.t4g.micro|  postgres |  ipg-postgres |  False  |  available  |  16.13    |
++--------------+-----------+---------------+---------+-------------+-----------+
+
+## ElastiCache
+--------------------------------------------------------------------
+|                       DescribeCacheClusters                      |
++--------+------------+-------------------+------------+-----------+
+| engine |    id      |       node        |  status    |  version  |
++--------+------------+-------------------+------------+-----------+
+|  redis |  ipg-redis |  cache.t4g.micro  |  available |  7.1.0    |
++--------+------------+-------------------+------------+-----------+
+
+## ECR
+----------------------
+|DescribeRepositories|
++--------------------+
+|  ipg/inference     |
+|  ipg/gateway       |
++--------------------+
+
+## S3
+ipg-artifacts-117510cd

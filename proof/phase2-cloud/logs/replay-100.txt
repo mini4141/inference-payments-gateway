@@ -1,0 +1,7 @@
+idempotency key: replay-60a68281-9471-40cd-8f46-94a8c79853c0
+requests sent: 100
+accepted as new: 1
+answered as duplicate: 99
+ledger rows for key: 1
+outbox events for key: 1
+RESULT: 1 ledger row, 1 event

@@ -34,7 +34,7 @@ case "$PHASE" in
       "text:Replay 100 times on the cloud deployment:$L/replay-100.txt:02-cloud-replay-100.png" \
       "text:Kafka event count on the Redpanda pod:$L/kafka-consume.txt:03-cloud-kafka-consume.png" \
       "text:Deployed AWS resources:$P/resources.txt:04-cloud-resources.png" \
-      "text:kubectl: nodes, pods, services, logs:$L/kubectl.txt:05-cloud-kubectl.png" \
+      "text:kubectl nodes, pods, services and logs:$L/kubectl.txt:05-cloud-kubectl.png" \
       "text:Cloud smoke tests:$P/tests/pytest-cloud.log:06-cloud-pytest.png"
     ;;
 esac

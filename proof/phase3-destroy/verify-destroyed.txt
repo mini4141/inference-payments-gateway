@@ -1,0 +1,18 @@
+verify-destroyed 2026-12-08T04:27:56Z region ap-southeast-2
+OK    EKS clusters
+OK    classic load balancers
+OK    ALB/NLB load balancers
+OK    EBS volumes (tagged)
+OK    EC2 instances (tagged, not terminated)
+OK    NAT gateways
+OK    VPCs (tagged)
+OK    RDS instances
+OK    ElastiCache clusters
+OK    ECR repositories
+OK    S3 buckets
+OK    CloudWatch log groups
+OK    IAM roles
+-- tagging API (index can lag a few minutes; the direct checks above decide):
+   tagged: arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-03f30ba5a5b3dbcc2
+RESULT: nothing billable remains
+-- note: the one tagged subnet above is a stale tag-index entry: describe-subnets returns InvalidSubnetID.NotFound for it (checked 2026-12-08T04:29Z).

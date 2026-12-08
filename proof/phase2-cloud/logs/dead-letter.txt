@@ -1,0 +1,2 @@
+dead-letter rows (newest first):
+{"id": 1, "event_id": 3, "attempts": 3, "last_error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://mock-merchant:9000/fail'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"}

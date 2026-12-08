@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /work
+configfile: pytest.ini
+plugins: asyncio-0.25.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collecting ... collected 5 items
+
+tests/integration/test_flows.py::test_webhook_to_ledger_to_callback PASSED [ 20%]
+tests/integration/test_flows.py::test_replay_100_times_gives_one_row_and_one_event PASSED [ 40%]
+tests/integration/test_flows.py::test_failing_callback_ends_in_dead_letter PASSED [ 60%]
+tests/integration/test_flows.py::test_predict_returns_score_and_model_version PASSED [ 80%]
+tests/integration/test_flows.py::test_missing_idempotency_key_is_rejected PASSED [100%]
+
+------------------ generated xml file: /out2/pytest-cloud.xml ------------------
+============================== 5 passed in 7.26s ===============================

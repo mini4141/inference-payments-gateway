@@ -61,7 +61,7 @@ set -e
 
 echo "== kafka event count inside the cluster"
 KEY="$(sed -n 's/^idempotency key: //p' "$P2/tests/replay-100.txt")"
-kubectl exec deploy/redpanda -- rpk topic consume payments.received -o start:end -f '%k\n' > .local/keys.txt || true
+kubectl exec deploy/redpanda -- rpk topic consume payments.received -o :end -f '%k\n' > .local/keys.txt || true
 { echo "topic payments.received on the Redpanda pod, key $KEY"; echo "events with this key: $(grep -cx "$KEY" .local/keys.txt || true)"; } | tee "$P2/logs/kafka-consume.txt"
 mv -f "$P2/tests/replay-100.txt" "$P2/logs/replay-100.txt"
 mv -f "$P2/tests/dead-letter.txt" "$P2/logs/dead-letter.txt" 2>/dev/null || true

@@ -1,0 +1,1164 @@
+== scale workloads to 0 and remove the helm release (deletes the load balancer)
+release "ipg" uninstalled
+== terraform destroy (ECR repos use force_delete, the bucket force_destroy)
+random_id.bucket: Refreshing state... [id=EXUQzQ]
+random_password.postgres: Refreshing state... [id=none]
+random_password.mysql: Refreshing state... [id=none]
+data.aws_availability_zones.available: Reading...
+data.aws_iam_policy_document.eks_assume: Reading...
+data.aws_iam_policy_document.node_assume: Reading...
+aws_ecr_repository.inference: Refreshing state... [id=ipg/inference]
+aws_vpc.this: Refreshing state... [id=vpc-0d310de318fbcc6e8]
+aws_ecr_repository.gateway: Refreshing state... [id=ipg/gateway]
+aws_cloudwatch_log_group.eks: Refreshing state... [id=/aws/eks/ipg-eks/cluster]
+data.aws_iam_policy_document.node_assume: Read complete after 0s [id=2851119427]
+data.aws_iam_policy_document.eks_assume: Read complete after 0s [id=3552664922]
+aws_s3_bucket.artifacts: Refreshing state... [id=ipg-artifacts-117510cd]
+aws_iam_role.node: Refreshing state... [id=ipg-eks-node]
+aws_iam_role.cluster: Refreshing state... [id=ipg-eks-cluster]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=ipg-eks-node-20261208035631601800000001]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=ipg-eks-node-20261208035631929700000003]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=ipg-eks-node-20261208035631762700000002]
+aws_iam_role_policy_attachment.cluster: Refreshing state... [id=ipg-eks-cluster-20261208035632176800000004]
+aws_internet_gateway.this: Refreshing state... [id=igw-0815da5f52a0b52ba]
+aws_subnet.public[0]: Refreshing state... [id=subnet-0fc22bea5d7d6408a]
+aws_subnet.public[1]: Refreshing state... [id=subnet-0f78953c70290b5dc]
+aws_subnet.private[0]: Refreshing state... [id=subnet-079bd513c6f73828e]
+aws_subnet.private[1]: Refreshing state... [id=subnet-05e41ae9cab4105e0]
+aws_route_table.public: Refreshing state... [id=rtb-073eb9e42c5c1d954]
+aws_eks_cluster.this: Refreshing state... [id=ipg-eks]
+aws_db_subnet_group.this: Refreshing state... [id=ipg-db]
+aws_elasticache_subnet_group.this: Refreshing state... [id=ipg-cache]
+aws_eks_node_group.this: Refreshing state... [id=ipg-eks:ipg-nodes]
+aws_security_group.data: Refreshing state... [id=sg-0402a207e59c27f14]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0eab3f92c744be1ac]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-067fb1a5c49fad3e5]
+aws_elasticache_cluster.redis: Refreshing state... [id=ipg-redis]
+aws_db_instance.postgres: Refreshing state... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q]
+aws_db_instance.mysql: Refreshing state... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.eks will be destroyed
+  - resource "aws_cloudwatch_log_group" "eks" {
+      - arn               = "arn:aws:logs:ap-southeast-2:302131397100:log-group:/aws/eks/ipg-eks/cluster" -> null
+      - id                = "/aws/eks/ipg-eks/cluster" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/aws/eks/ipg-eks/cluster" -> null
+      - retention_in_days = 1 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_db_instance.mysql will be destroyed
+  - resource "aws_db_instance" "mysql" {
+      - address                               = "ipg-mysql.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:ap-southeast-2:302131397100:db:ipg-mysql" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "ap-southeast-2b" -> null
+      - backup_retention_period               = 0 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "17:57-18:27" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "ledger" -> null
+      - db_subnet_group_name                  = "ipg-db" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "ipg-mysql.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com:3306" -> null
+      - engine                                = "mysql" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "8.4" -> null
+      - engine_version_actual                 = "8.4.11" -> null
+      - hosted_zone_id                        = "Z32T0VRHXEXS0V" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-7VVLVSWUBXJW2IUS7426QLEHJA" -> null
+      - identifier                            = "ipg-mysql" -> null
+      - instance_class                        = "db.t4g.micro" -> null
+      - iops                                  = 0 -> null
+      - license_model                         = "general-public-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "tue:16:39-tue:17:09" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:mysql-8-4" -> null
+      - parameter_group_name                  = "default.mysql8.4" -> null
+      - password                              = (sensitive value) -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 3306 -> null
+      - publicly_accessible                   = false -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-7VVLVSWUBXJW2IUS7426QLEHJA" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = false -> null
+      - storage_throughput                    = 0 -> null
+      - storage_type                          = "gp2" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - username                              = "ledger" -> null
+      - vpc_security_group_ids                = [
+          - "sg-0402a207e59c27f14",
+        ] -> null
+        # (16 unchanged attributes hidden)
+    }
+
+  # aws_db_instance.postgres will be destroyed
+  - resource "aws_db_instance" "postgres" {
+      - address                               = "ipg-postgres.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:ap-southeast-2:302131397100:db:ipg-postgres" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "ap-southeast-2a" -> null
+      - backup_retention_period               = 0 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "17:50-18:20" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "registry" -> null
+      - db_subnet_group_name                  = "ipg-db" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "ipg-postgres.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "16" -> null
+      - engine_version_actual                 = "16.13" -> null
+      - hosted_zone_id                        = "Z32T0VRHXEXS0V" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q" -> null
+      - identifier                            = "ipg-postgres" -> null
+      - instance_class                        = "db.t4g.micro" -> null
+      - iops                                  = 0 -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sun:13:53-sun:14:23" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-16" -> null
+      - parameter_group_name                  = "default.postgres16" -> null
+      - password                              = (sensitive value) -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = false -> null
+      - storage_throughput                    = 0 -> null
+      - storage_type                          = "gp2" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - username                              = "registry" -> null
+      - vpc_security_group_ids                = [
+          - "sg-0402a207e59c27f14",
+        ] -> null
+        # (16 unchanged attributes hidden)
+    }
+
+  # aws_db_subnet_group.this will be destroyed
+  - resource "aws_db_subnet_group" "this" {
+      - arn                     = "arn:aws:rds:ap-southeast-2:302131397100:subgrp:ipg-db" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "ipg-db" -> null
+      - name                    = "ipg-db" -> null
+      - subnet_ids              = [
+          - "subnet-05e41ae9cab4105e0",
+          - "subnet-079bd513c6f73828e",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id                  = "vpc-0d310de318fbcc6e8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ecr_repository.gateway will be destroyed
+  - resource "aws_ecr_repository" "gateway" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:302131397100:repository/ipg/gateway" -> null
+      - force_delete         = true -> null
+      - id                   = "ipg/gateway" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "ipg/gateway" -> null
+      - registry_id          = "302131397100" -> null
+      - repository_url       = "302131397100.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/gateway" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.inference will be destroyed
+  - resource "aws_ecr_repository" "inference" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:302131397100:repository/ipg/inference" -> null
+      - force_delete         = true -> null
+      - id                   = "ipg/inference" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "ipg/inference" -> null
+      - registry_id          = "302131397100" -> null
+      - repository_url       = "302131397100.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/inference" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_eks_cluster.this will be destroyed
+  - resource "aws_eks_cluster" "this" {
+      - arn                           = "arn:aws:eks:ap-southeast-2:302131397100:cluster/ipg-eks" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRVGF4NWFBdkt4K1h6STVuUktJNXZ6REFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJdwpPREF6TlRjeE1Wb1hEVE14TVRJd056QXpOVGN4TVZvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUtSbkZ3K0pGR3dORWJOYU9SOVdRTTIrSkQ1ZzR4YUY0RGF4dXNybzhJdHppSVJHSWUzNmZEVElQQ2lFaWNzYQo0blhRT1IwTW5ROGJtZ0tieXplUGJUUzlJNmJVd2x1NS9QMS93RmVpb1JpT282Y3Y2bVJ3TjBoTFg1OEVrSFdRCkYzZmhZUHRrUjl2SXhNVkVWMTNrbjNONEI4Z0FKbUt0MXFMQWVabk4rTWFlMTZUK29QN3I4blU0TzYxOFhxL1oKYmIvSG1TNTlBWVplMnczd2hVZ0JoYzgwTjBBNCs2WkNZNFJxMHhna1R4dUFGNlZFOWdyejBTek8xVHhzbXJYRApzbEJ3YjgzL0xMY2x2Nms1ck9JMGE1NHpiU2Q2UHd4Wlp5UHpIU3VYcjR1c2FxMDk5OGlCYXJvZ29tVWx4aDNCClRGYUFmV2dkRms4SXJqdktISEFmTy9rQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZLMkFVMnlGUmFQbld2N3BPZFdTR1lacjFpK05NQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBRGpnSXpsdnFpSkMrY25JCmdpaGo4RTE5TFFNWGpCWS9SRXpvRkVoLzc4VTBLeXVyRWlGWjlHdWd5M1ZFd0hNSDgzTFJ6TlVsNWZ4SXdpNW8KSXNiYnZESDUzbWxQV09SVTVxTzdjNms4d2ZDbWZKQ2VKM2phazF3MTVGRHZ1dlJVZkx2QTdCeVUwNnFFOE91SwpsdEdPaVdUUFp0WnlwNjNFU1hZUTNDS3B1clZ1TWVIcjJjc2dwb1F4bDNJQ1MrQk12OXdwZFRidW55Y3ZLaWJKCm5ueUowaUFoNWs5ZWdER1JRUXdobEJCekVHRmFpaFg5T3k2K2UyYXRyWURnOFNYT1Z1ZzNOTENtWnhpY0ZnN2wKQS9PRFQ0TldlbURlb3VodXV5blJVL05kb1ROcm14YmFEdnRMYkR5UUJ0VXRiRmZWeWwrNzdaL2ZRMEVPcnJncQpWT29JY2VBPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-08T03:57:04Z" -> null
+      - enabled_cluster_log_types     = [
+          - "api",
+        ] -> null
+      - endpoint                      = "https://49909E360BDF0602DFACF5BAA2BB809A.gr7.ap-southeast-2.eks.amazonaws.com" -> null
+      - id                            = "ipg-eks" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/49909E360BDF0602DFACF5BAA2BB809A"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "ipg-eks" -> null
+      - platform_version              = "eks.29" -> null
+      - role_arn                      = "arn:aws:iam::302131397100:role/ipg-eks-cluster" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - version                       = "1.35" -> null
+
+      - access_config {
+          - authentication_mode                         = "API_AND_CONFIG_MAP" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-0cb1708031104c396" -> null
+          - endpoint_private_access   = false -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-0f78953c70290b5dc",
+              - "subnet-0fc22bea5d7d6408a",
+            ] -> null
+          - vpc_id                    = "vpc-0d310de318fbcc6e8" -> null
+        }
+    }
+
+  # aws_eks_node_group.this will be destroyed
+  - resource "aws_eks_node_group" "this" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:302131397100:nodegroup/ipg-eks/ipg-nodes/9ad129e9-30d6-0e52-7657-55734bba3a7a" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "ipg-eks" -> null
+      - disk_size              = 20 -> null
+      - id                     = "ipg-eks:ipg-nodes" -> null
+      - instance_types         = [
+          - "t3.medium",
+        ] -> null
+      - labels                 = {} -> null
+      - node_group_name        = "ipg-nodes" -> null
+      - node_role_arn          = "arn:aws:iam::302131397100:role/ipg-eks-node" -> null
+      - release_version        = "1.35.9-20261119" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-ipg-nodes-9ad129e9-30d6-0e52-7657-55734bba3a7a"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-0f78953c70290b5dc",
+          - "subnet-0fc22bea5d7d6408a",
+        ] -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 1 -> null
+          - max_size     = 1 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+        }
+    }
+
+  # aws_elasticache_cluster.redis will be destroyed
+  - resource "aws_elasticache_cluster" "redis" {
+      - arn                        = "arn:aws:elasticache:ap-southeast-2:302131397100:cluster:ipg-redis" -> null
+      - auto_minor_version_upgrade = "true" -> null
+      - availability_zone          = "ap-southeast-2a" -> null
+      - az_mode                    = "single-az" -> null
+      - cache_nodes                = [
+          - {
+              - address           = "ipg-redis.ufug8o.0001.apse2.cache.amazonaws.com"
+              - availability_zone = "ap-southeast-2a"
+              - id                = "0001"
+              - port              = 6379
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - cluster_id                 = "ipg-redis" -> null
+      - engine                     = "redis" -> null
+      - engine_version             = "7.1" -> null
+      - engine_version_actual      = "7.1.0" -> null
+      - id                         = "ipg-redis" -> null
+      - ip_discovery               = "ipv4" -> null
+      - maintenance_window         = "fri:14:00-fri:15:00" -> null
+      - network_type               = "ipv4" -> null
+      - node_type                  = "cache.t4g.micro" -> null
+      - num_cache_nodes            = 1 -> null
+      - parameter_group_name       = "default.redis7" -> null
+      - port                       = 6379 -> null
+      - security_group_ids         = [
+          - "sg-0402a207e59c27f14",
+        ] -> null
+      - snapshot_retention_limit   = 0 -> null
+      - snapshot_window            = "16:00-17:00" -> null
+      - subnet_group_name          = "ipg-cache" -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - transit_encryption_enabled = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_elasticache_subnet_group.this will be destroyed
+  - resource "aws_elasticache_subnet_group" "this" {
+      - arn         = "arn:aws:elasticache:ap-southeast-2:302131397100:subnetgroup:ipg-cache" -> null
+      - description = "Managed by Terraform" -> null
+      - id          = "ipg-cache" -> null
+      - name        = "ipg-cache" -> null
+      - subnet_ids  = [
+          - "subnet-05e41ae9cab4105e0",
+          - "subnet-079bd513c6f73828e",
+        ] -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id      = "vpc-0d310de318fbcc6e8" -> null
+    }
+
+  # aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::302131397100:role/ipg-eks-cluster" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T03:56:31Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "ipg-eks-cluster" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "ipg-eks-cluster" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWPYSMUR47K" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::302131397100:role/ipg-eks-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T03:56:31Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "ipg-eks-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "ipg-eks-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWGZ5AVMPQV" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy_attachment.cluster will be destroyed
+  - resource "aws_iam_role_policy_attachment" "cluster" {
+      - id         = "ipg-eks-cluster-20261208035632176800000004" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "ipg-eks-cluster" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ipg-eks-node-20261208035631601800000001" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - role       = "ipg-eks-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ipg-eks-node-20261208035631762700000002" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "ipg-eks-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "ipg-eks-node-20261208035631929700000003" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "ipg-eks-node" -> null
+    }
+
+  # aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:302131397100:internet-gateway/igw-0815da5f52a0b52ba" -> null
+      - id       = "igw-0815da5f52a0b52ba" -> null
+      - owner_id = "302131397100" -> null
+      - tags     = {
+          - "Name" = "ipg-igw"
+        } -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ipg-igw"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id   = "vpc-0d310de318fbcc6e8" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:302131397100:route-table/rtb-073eb9e42c5c1d954" -> null
+      - id               = "rtb-073eb9e42c5c1d954" -> null
+      - owner_id         = "302131397100" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0815da5f52a0b52ba"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "ipg-public"
+        } -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ipg-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id           = "vpc-0d310de318fbcc6e8" -> null
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-067fb1a5c49fad3e5" -> null
+      - route_table_id = "rtb-073eb9e42c5c1d954" -> null
+      - subnet_id      = "subnet-0fc22bea5d7d6408a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0eab3f92c744be1ac" -> null
+      - route_table_id = "rtb-073eb9e42c5c1d954" -> null
+      - subnet_id      = "subnet-0f78953c70290b5dc" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.artifacts will be destroyed
+  - resource "aws_s3_bucket" "artifacts" {
+      - arn                         = "arn:aws:s3:::ipg-artifacts-117510cd" -> null
+      - bucket                      = "ipg-artifacts-117510cd" -> null
+      - bucket_domain_name          = "ipg-artifacts-117510cd.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "ipg-artifacts-117510cd.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "ipg-artifacts-117510cd" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "7b8b813ad99170212cc295f2da233758dd2060a44f0742a4bdc86457313b4e0d" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_security_group.data will be destroyed
+  - resource "aws_security_group" "data" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:302131397100:security-group/sg-0402a207e59c27f14" -> null
+      - description            = "MySQL, Postgres and Redis reachable from the EKS nodes only" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0402a207e59c27f14" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0cb1708031104c396",
+                ]
+              - self             = false
+              - to_port          = 3306
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - cidr_blocks      = []
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0cb1708031104c396",
+                ]
+              - self             = false
+              - to_port          = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - cidr_blocks      = []
+              - from_port        = 6379
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0cb1708031104c396",
+                ]
+              - self             = false
+              - to_port          = 6379
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "ipg-data" -> null
+      - owner_id               = "302131397100" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id                 = "vpc-0d310de318fbcc6e8" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:302131397100:subnet/subnet-079bd513c6f73828e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-079bd513c6f73828e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "302131397100" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ipg-private-0"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ipg-private-0"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id                                         = "vpc-0d310de318fbcc6e8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:302131397100:subnet/subnet-05e41ae9cab4105e0" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05e41ae9cab4105e0" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "302131397100" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name" = "ipg-private-1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ipg-private-1"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+      - vpc_id                                         = "vpc-0d310de318fbcc6e8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:302131397100:subnet/subnet-0fc22bea5d7d6408a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0fc22bea5d7d6408a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "302131397100" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"                          = "ipg-public-0"
+          - "kubernetes.io/cluster/ipg-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                     = "true"
+          - "ManagedBy"                     = "terraform"
+          - "Name"                          = "ipg-public-0"
+          - "Owner"                         = "alvieirvansyah"
+          - "Project"                       = "inference-payments-gateway"
+          - "kubernetes.io/cluster/ipg-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0d310de318fbcc6e8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:302131397100:subnet/subnet-0f78953c70290b5dc" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f78953c70290b5dc" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "302131397100" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"                          = "ipg-public-1"
+          - "kubernetes.io/cluster/ipg-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                     = "true"
+          - "ManagedBy"                     = "terraform"
+          - "Name"                          = "ipg-public-1"
+          - "Owner"                         = "alvieirvansyah"
+          - "Project"                       = "inference-payments-gateway"
+          - "kubernetes.io/cluster/ipg-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0d310de318fbcc6e8" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:302131397100:vpc/vpc-0d310de318fbcc6e8" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0a71b2c9e493f9ade" -> null
+      - default_route_table_id               = "rtb-08bf1f13ce4d64e73" -> null
+      - default_security_group_id            = "sg-0a0d2ca7317692651" -> null
+      - dhcp_options_id                      = "dopt-09c7664774a59c586" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0d310de318fbcc6e8" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-08bf1f13ce4d64e73" -> null
+      - owner_id                             = "302131397100" -> null
+      - tags                                 = {
+          - "Name" = "ipg-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "ipg-vpc"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "inference-payments-gateway"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # random_id.bucket will be destroyed
+  - resource "random_id" "bucket" {
+      - b64_std     = "EXUQzQ==" -> null
+      - b64_url     = "EXUQzQ" -> null
+      - byte_length = 4 -> null
+      - dec         = "292884685" -> null
+      - hex         = "117510cd" -> null
+      - id          = "EXUQzQ" -> null
+    }
+
+  # random_password.mysql will be destroyed
+  - resource "random_password" "mysql" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 20 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.postgres will be destroyed
+  - resource "random_password" "postgres" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 20 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+Plan: 0 to add, 0 to change, 30 to destroy.
+
+Changes to Outputs:
+  - artifacts_bucket  = "ipg-artifacts-117510cd" -> null
+  - cluster_name      = "ipg-eks" -> null
+  - ecr_gateway       = "302131397100.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/gateway" -> null
+  - ecr_inference     = "302131397100.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/inference" -> null
+  - mysql_host        = "ipg-mysql.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" -> null
+  - mysql_password    = (sensitive value) -> null
+  - postgres_host     = "ipg-postgres.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" -> null
+  - postgres_password = (sensitive value) -> null
+  - redis_host        = "ipg-redis.ufug8o.0001.apse2.cache.amazonaws.com" -> null
+  - region            = "ap-southeast-2" -> null
+  - vpc_id            = "vpc-0d310de318fbcc6e8" -> null
+aws_ecr_repository.inference: Destroying... [id=ipg/inference]
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-067fb1a5c49fad3e5]
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0eab3f92c744be1ac]
+aws_ecr_repository.gateway: Destroying... [id=ipg/gateway]
+aws_eks_node_group.this: Destroying... [id=ipg-eks:ipg-nodes]
+aws_elasticache_cluster.redis: Destroying... [id=ipg-redis]
+aws_s3_bucket.artifacts: Destroying... [id=ipg-artifacts-117510cd]
+aws_db_instance.postgres: Destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q]
+aws_db_instance.mysql: Destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA]
+aws_ecr_repository.gateway: Destruction complete after 2s
+aws_ecr_repository.inference: Destruction complete after 2s
+aws_s3_bucket.artifacts: Destruction complete after 2s
+random_id.bucket: Destroying... [id=EXUQzQ]
+random_id.bucket: Destruction complete after 0s
+aws_route_table_association.public[1]: Destruction complete after 2s
+aws_route_table_association.public[0]: Destruction complete after 2s
+aws_route_table.public: Destroying... [id=rtb-073eb9e42c5c1d954]
+aws_route_table.public: Destruction complete after 1s
+aws_internet_gateway.this: Destroying... [id=igw-0815da5f52a0b52ba]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 00m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 00m10s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 00m10s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 00m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 00m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 00m20s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 00m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 00m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 00m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 00m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 00m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 00m30s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 00m30s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 00m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 00m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 00m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 00m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 00m40s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 00m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 00m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 00m50s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 00m50s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 00m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 00m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 00m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m00s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m00s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m00s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m10s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m10s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m20s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m30s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m30s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m40s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m40s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 01m50s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-7VVLVSWUBXJW2IUS7426QLEHJA, 01m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 01m50s elapsed]
+aws_db_instance.postgres: Still destroying... [id=db-UHRFRSD4CK5V3KZWLG5ZZPTR4Q, 01m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 01m50s elapsed]
+aws_db_instance.mysql: Destruction complete after 1m54s
+random_password.mysql: Destroying... [id=none]
+random_password.mysql: Destruction complete after 0s
+aws_db_instance.postgres: Destruction complete after 1m56s
+random_password.postgres: Destroying... [id=none]
+aws_db_subnet_group.this: Destroying... [id=ipg-db]
+random_password.postgres: Destruction complete after 0s
+aws_db_subnet_group.this: Destruction complete after 0s
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m00s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 02m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 02m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 02m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m00s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m10s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m20s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m30s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m40s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 03m50s elapsed]
+aws_elasticache_cluster.redis: Still destroying... [id=ipg-redis, 03m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 03m50s elapsed]
+aws_elasticache_cluster.redis: Destruction complete after 3m59s
+aws_elasticache_subnet_group.this: Destroying... [id=ipg-cache]
+aws_security_group.data: Destroying... [id=sg-0402a207e59c27f14]
+aws_elasticache_subnet_group.this: Destruction complete after 1s
+aws_subnet.private[1]: Destroying... [id=subnet-05e41ae9cab4105e0]
+aws_subnet.private[0]: Destroying... [id=subnet-079bd513c6f73828e]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m00s elapsed]
+aws_security_group.data: Destruction complete after 2s
+aws_subnet.private[0]: Destruction complete after 2s
+aws_subnet.private[1]: Destruction complete after 2s
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 04m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 04m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 05m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 05m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 06m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 06m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 06m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-0815da5f52a0b52ba, 06m30s elapsed]
+aws_internet_gateway.this: Destruction complete after 6m36s
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 06m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 07m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 08m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=ipg-eks:ipg-nodes, 08m10s elapsed]
+aws_eks_node_group.this: Destruction complete after 8m15s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=ipg-eks-node-20261208035631929700000003]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=ipg-eks-node-20261208035631601800000001]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=ipg-eks-node-20261208035631762700000002]
+aws_eks_cluster.this: Destroying... [id=ipg-eks]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 2s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 2s
+aws_iam_role.node: Destroying... [id=ipg-eks-node]
+aws_iam_role.node: Destruction complete after 1s
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 00m10s elapsed]
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 00m20s elapsed]
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 00m30s elapsed]
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 00m40s elapsed]
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 00m50s elapsed]
+aws_eks_cluster.this: Still destroying... [id=ipg-eks, 01m00s elapsed]
+aws_eks_cluster.this: Destruction complete after 1m7s
+aws_iam_role_policy_attachment.cluster: Destroying... [id=ipg-eks-cluster-20261208035632176800000004]
+aws_cloudwatch_log_group.eks: Destroying... [id=/aws/eks/ipg-eks/cluster]
+aws_subnet.public[1]: Destroying... [id=subnet-0f78953c70290b5dc]
+aws_subnet.public[0]: Destroying... [id=subnet-0fc22bea5d7d6408a]
+aws_iam_role_policy_attachment.cluster: Destruction complete after 2s
+aws_iam_role.cluster: Destroying... [id=ipg-eks-cluster]
+aws_cloudwatch_log_group.eks: Destruction complete after 2s
+aws_subnet.public[1]: Destruction complete after 2s
+aws_subnet.public[0]: Destruction complete after 2s
+aws_vpc.this: Destroying... [id=vpc-0d310de318fbcc6e8]
+aws_iam_role.cluster: Destruction complete after 0s
+aws_vpc.this: Destruction complete after 2s
+
+Destroy complete! Resources: 30 destroyed.
+EXIT 0

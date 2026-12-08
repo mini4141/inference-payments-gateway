@@ -12,30 +12,34 @@ Cloud resources first created: 2026-12-08T03:56Z (hard limit 2 hours, destroy no
 - [x] Layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI workflow
 
 ## Phase 1: local (SPECS §9)
-- [ ] tests/: reports for every layer (unit, integration, headline replay)
-- [ ] logs/: replay-100, kafka-consume, migrations, legacy-compare, predict, dead-letter
-- [ ] screenshots/: 01-openapi onward
+- [x] tests/: reports for every layer (unit, integration, headline replay)
+- [x] logs/: replay-100, kafka-consume, migrations, legacy-compare, predict, dead-letter
+- [x] screenshots/: 01-openapi onward
 - [ ] CI green on main
 
 Coverage matrix (SPECS §2)
-- [ ] Python async microservices (AsyncIO)
-- [ ] FastAPI in production style
-- [ ] MySQL and PostgreSQL, schema and migrations
-- [ ] Idempotency, webhooks, callbacks, retry policy
-- [ ] Kafka and Redis
-- [ ] pytest unit and integration tests
-- [ ] Docker, CI/CD, Kubernetes
-- [ ] Legacy PHP/Perl read and migrate to Python
-- [ ] ML inference API, Terraform, AWS
+- [x] Python async microservices (AsyncIO)
+- [x] FastAPI in production style
+- [x] MySQL and PostgreSQL, schema and migrations
+- [x] Idempotency, webhooks, callbacks, retry policy
+- [x] Kafka and Redis
+- [x] pytest unit and integration tests
+- [x] Docker, CI/CD, Kubernetes
+- [x] Legacy PHP/Perl read and migrate to Python
+- [x] ML inference API, Terraform, AWS
 
 ## Phase 2: cloud (SPECS §10)
-- [ ] screenshots/01-cloud-...png for the headline behaviour
-- [ ] logs/ smoke output and resources.txt
+- [x] screenshots/01-cloud-...png for the headline behaviour
+- [x] logs/ smoke output and resources.txt
 
 ## Phase 3: destroy (SPECS §11)
-- [ ] destroy.sh run
-- [ ] verify-destroyed.sh exits 0, output in proof/phase3-destroy/
+- [x] destroy.sh run
+- [x] verify-destroyed.sh exits 0, output in proof/phase3-destroy/
 
 ## Phase 4: write-up
-- [ ] docs/PORTFOLIO.md, README.md, proof/README.md
+- [x] docs/PORTFOLIO.md, README.md, proof/README.md
 - [ ] Disk check passed (free space within 2 GB of baseline)
+
+## Notes
+- Phase 2 window: 2026-12-08 03:56Z to destroy complete 04:27Z (under 1 hour). Smoke tests 5 passed on the load balancer URL.
+- Phase 3: `destroy.sh` removed 30 resources, `verify-destroyed.sh` exit 0.

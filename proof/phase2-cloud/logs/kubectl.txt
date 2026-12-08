@@ -1,0 +1,65 @@
+NAME                                             STATUS   ROLES    AGE     VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-20-0-222.ap-southeast-2.compute.internal   Ready    <none>   9m20s   v1.35.9-eks-9adbfea   10.20.0.222   16.176.26.1   Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.x86_64   containerd://2.3.7+unknown
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS      IMAGES                                                                  SELECTOR
+deployment.apps/gateway         1/1     1            1           2m16s   gateway         <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/gateway:1.0.0     app=gateway
+deployment.apps/inference       1/1     1            1           2m16s   inference       <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/inference:1.0.0   app=inference
+deployment.apps/mock-merchant   1/1     1            1           2m16s   mock-merchant   <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/gateway:1.0.0     app=mock-merchant
+deployment.apps/redpanda        1/1     1            1           2m16s   redpanda        docker.redpanda.com/redpandadata/redpanda:v24.2.7                       app=redpanda
+deployment.apps/worker          1/1     1            1           2m16s   worker          <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/ipg/gateway:1.0.0     app=worker
+
+NAME                                READY   STATUS    RESTARTS   AGE     IP            NODE                                             NOMINATED NODE   READINESS GATES
+pod/gateway-9cd8f8cd5-4lklx         1/1     Running   0          2m17s   10.20.0.120   ip-10-20-0-222.ap-southeast-2.compute.internal   <none>           <none>
+pod/inference-67ccb684bf-t4dm6      1/1     Running   0          2m17s   10.20.0.66    ip-10-20-0-222.ap-southeast-2.compute.internal   <none>           <none>
+pod/mock-merchant-6c6d8588d-s5b5j   1/1     Running   0          2m17s   10.20.0.245   ip-10-20-0-222.ap-southeast-2.compute.internal   <none>           <none>
+pod/redpanda-55945b58-xbwtq         1/1     Running   0          2m17s   10.20.0.83    ip-10-20-0-222.ap-southeast-2.compute.internal   <none>           <none>
+pod/worker-6b95d45cff-hsrvw         1/1     Running   0          2m17s   10.20.0.45    ip-10-20-0-222.ap-southeast-2.compute.internal   <none>           <none>
+
+NAME                    TYPE           CLUSTER-IP      EXTERNAL-IP                                                                   PORT(S)        AGE     SELECTOR
+service/gateway         LoadBalancer   172.20.95.85    a7c362fffc8bb4df28d1d9d822b1bae8-516920817.ap-southeast-2.elb.amazonaws.com   80:31206/TCP   2m18s   app=gateway
+service/inference       ClusterIP      172.20.37.215   <none>                                                                        8001/TCP       2m18s   app=inference
+service/kubernetes      ClusterIP      172.20.0.1      <none>                                                                        443/TCP        12m     <none>
+service/mock-merchant   ClusterIP      172.20.115.30   <none>                                                                        9000/TCP       2m18s   app=mock-merchant
+service/redpanda        ClusterIP      172.20.30.153   <none>                                                                        9092/TCP       2m18s   app=redpanda
+
+INFO:     10.20.0.222:32834 - "GET /healthz HTTP/1.1" 200 OK
+{"ts": "2026-12-08T04:13:38", "level": "INFO", "logger": "gateway", "msg": "webhook accepted", "idem_key": "dlq-e7c4939f-f76b-47dd-acf6-4b4dc1895e8d", "merchant_id": "m-demo"}
+INFO:     10.20.0.222:50243 - "POST /v1/webhooks/payments HTTP/1.1" 200 OK
+INFO:     10.20.0.222:50243 - "GET /v1/ledger?idem_key=dlq-e7c4939f-f76b-47dd-acf6-4b4dc1895e8d HTTP/1.1" 200 OK
+INFO:     10.20.0.222:50243 - "GET /v1/ledger?idem_key=dlq-e7c4939f-f76b-47dd-acf6-4b4dc1895e8d HTTP/1.1" 200 OK
+INFO:     10.20.0.222:50243 - "GET /v1/dead-letters?limit=50 HTTP/1.1" 200 OK
+INFO:     10.20.0.222:61841 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     10.20.0.222:11632 - "POST /v1/webhooks/payments HTTP/1.1" 400 Bad Request
+INFO:     10.20.0.222:53058 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:53070 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:42310 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:42314 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:51252 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:51254 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:51098 - "GET /healthz HTTP/1.1" 200 OK
+
+INFO:     10.20.0.222:36298 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:36308 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:36326 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:36330 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:56568 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:56582 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:42104 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     10.20.0.222:42108 - "GET /healthz HTTP/1.1" 200 OK
+
+{"ts": "2026-12-08T04:12:12", "level": "ERROR", "logger": "aiokafka", "msg": "Unable connect to \"redpanda:9092\": [Errno 111] Connect call failed ('172.20.30.153', 9092)"}
+{"ts": "2026-12-08T04:12:12", "level": "WARNING", "logger": "worker", "msg": "loop restarting", "loop": "consume", "error": "KafkaConnectionError: Unable to bootstrap from [('redpanda', 9092, <AddressFamily.AF_UNSPEC: 0>)]"}
+{"ts": "2026-12-08T04:12:12", "level": "ERROR", "logger": "aiokafka", "msg": "Unable connect to \"redpanda:9092\": [Errno 111] Connect call failed ('172.20.30.153', 9092)"}
+{"ts": "2026-12-08T04:12:12", "level": "WARNING", "logger": "worker", "msg": "kafka not ready", "error": "KafkaConnectionError: Unable to bootstrap from [('redpanda', 9092, <AddressFamily.AF_UNSPEC: 0>)]"}
+{"ts": "2026-12-08T04:12:14", "level": "ERROR", "logger": "asyncio", "msg": "Unclosed AIOKafkaConsumer\nconsumer: <aiokafka.consumer.consumer.AIOKafkaConsumer object at 0x7f5864f58d70>"}
+{"ts": "2026-12-08T04:12:14", "level": "ERROR", "logger": "asyncio", "msg": "Unclosed AIOKafkaProducer\nproducer: <aiokafka.producer.producer.AIOKafkaProducer object at 0x7f5864f8ff20>"}
+{"ts": "2026-12-08T04:13:35", "level": "INFO", "logger": "worker", "msg": "event published", "event_id": 1, "idem_key": "flow-f0810ab0-f109-4905-b25e-78496ae5f5d5"}
+{"ts": "2026-12-08T04:13:35", "level": "INFO", "logger": "worker", "msg": "callback delivered", "event_id": 1, "attempt": 1}
+{"ts": "2026-12-08T04:13:36", "level": "INFO", "logger": "worker", "msg": "event published", "event_id": 2, "idem_key": "replay-60a68281-9471-40cd-8f46-94a8c79853c0"}
+{"ts": "2026-12-08T04:13:37", "level": "INFO", "logger": "worker", "msg": "callback delivered", "event_id": 2, "attempt": 1}
+{"ts": "2026-12-08T04:13:38", "level": "WARNING", "logger": "worker", "msg": "callback failed", "event_id": 3, "attempt": 1, "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://mock-merchant:9000/fail'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"}
+{"ts": "2026-12-08T04:13:38", "level": "INFO", "logger": "worker", "msg": "event published", "event_id": 3, "idem_key": "dlq-e7c4939f-f76b-47dd-acf6-4b4dc1895e8d"}
+{"ts": "2026-12-08T04:13:38", "level": "WARNING", "logger": "worker", "msg": "callback failed", "event_id": 3, "attempt": 2, "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://mock-merchant:9000/fail'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"}
+{"ts": "2026-12-08T04:13:39", "level": "WARNING", "logger": "worker", "msg": "callback failed", "event_id": 3, "attempt": 3, "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://mock-merchant:9000/fail'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"}
+{"ts": "2026-12-08T04:13:39", "level": "ERROR", "logger": "worker", "msg": "callback dead-lettered", "event_id": 3, "attempts": 3}
+uploaded replay-100.txt to the artifacts bucket
