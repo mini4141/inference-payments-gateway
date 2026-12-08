@@ -1,0 +1,21 @@
+.env
+.local/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+build/
+*.egg-info/
+# terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+infra/crash.log
+infra/tfplan
+# kube
+kubeconfig*
+*.pem
+*.key

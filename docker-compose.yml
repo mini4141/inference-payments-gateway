@@ -1,0 +1,108 @@
+name: ipg-local
+
+x-gateway-env: &gateway-env
+  GATEWAY_MYSQL_URL: mysql+aiomysql://ledger:ledger@mysql:3306/ledger
+  GATEWAY_MYSQL_SYNC_URL: mysql+pymysql://ledger:ledger@mysql:3306/ledger
+  REDIS_URL: redis://redis:6379/0
+  KAFKA_BOOTSTRAP: redpanda:9092
+  KAFKA_TOPIC: payments.received
+  INFERENCE_URL: http://inference:8001
+  CALLBACK_MAX_ATTEMPTS: "3"
+  CALLBACK_BACKOFF_BASE_SECONDS: "0.2"
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: localroot
+      MYSQL_DATABASE: ledger
+      MYSQL_USER: ledger
+      MYSQL_PASSWORD: ledger
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uledger", "-pledger"]
+      interval: 5s
+      retries: 30
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: registry
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U registry -d registry"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 30
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.7
+    command: >
+      redpanda start --mode dev-container --smp 1 --memory 512M --overprovisioned
+      --kafka-addr internal://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda:9092
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster info -X brokers=localhost:9092"]
+      interval: 5s
+      retries: 30
+  inference:
+    build: {context: ., dockerfile: services/inference/Dockerfile}
+    image: ipg-inference:local
+    environment:
+      INFERENCE_PG_URL: postgresql+asyncpg://registry:registry@postgres:5432/registry
+      INFERENCE_PG_SYNC_URL: postgresql+psycopg2://registry:registry@postgres:5432/registry
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["127.0.0.1:18001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8001/healthz')"]
+      interval: 5s
+      retries: 30
+  gateway:
+    build: {context: ., dockerfile: services/gateway/Dockerfile}
+    image: ipg-gateway:local
+    environment: *gateway-env
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      inference: {condition: service_healthy}
+    ports: ["127.0.0.1:18000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 5s
+      retries: 30
+  worker:
+    image: ipg-gateway:local
+    command: ["python", "-m", "gateway.worker"]
+    environment: *gateway-env
+    depends_on:
+      gateway: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+  mock-merchant:
+    image: ipg-gateway:local
+    command: ["uvicorn", "mock_merchant.main:app", "--host", "0.0.0.0", "--port", "9000"]
+    depends_on:
+      gateway: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:9000/healthz')"]
+      interval: 5s
+      retries: 30
+  tests:
+    profiles: ["test"]
+    build: {context: ., dockerfile: tests/Dockerfile}
+    image: ipg-tests:local
+    environment:
+      BASE_URL: http://gateway:8000
+      INFERENCE_URL: http://inference:8001
+      MERCHANT_URL: http://mock-merchant:9000
+      KAFKA_BOOTSTRAP: redpanda:9092
+      KAFKA_TOPIC: payments.received
+    volumes:
+      - ./tests:/work/tests:ro
+      - ./pytest.ini:/work/pytest.ini:ro
+      - ./proof/phase1-local/tests:/out
+    depends_on:
+      worker: {condition: service_started}
+      mock-merchant: {condition: service_healthy}

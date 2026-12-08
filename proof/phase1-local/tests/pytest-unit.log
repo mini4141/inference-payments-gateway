@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /work
+configfile: pytest.ini
+plugins: asyncio-0.25.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
+collecting ... collected 9 items
+
+tests/unit/test_keys.py::test_valid_key_and_redis_key PASSED             [ 11%]
+tests/unit/test_keys.py::test_invalid_key[None] PASSED                   [ 22%]
+tests/unit/test_keys.py::test_invalid_key[] PASSED                       [ 33%]
+tests/unit/test_keys.py::test_invalid_key[short] PASSED                  [ 44%]
+tests/unit/test_keys.py::test_invalid_key[has space in it] PASSED        [ 55%]
+tests/unit/test_keys.py::test_invalid_key[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 66%]
+tests/unit/test_keys.py::test_backoff_is_exponential PASSED              [ 77%]
+tests/unit/test_rules.py::test_fee_tiers PASSED                          [ 88%]
+tests/unit/test_rules.py::test_decision_and_output_format PASSED         [100%]
+
+------------------- generated xml file: /out/pytest-unit.xml -------------------
+============================== 9 passed in 0.21s ===============================

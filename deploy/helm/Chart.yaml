@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ipg
+description: Inference Payments Gateway (gateway, worker, inference, mock merchant, Redpanda)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

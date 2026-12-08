@@ -1,0 +1,12 @@
+  amount cur  php            perl           python         match
+     500 USD  15 approve     15 approve     15 approve     OK
+    9999 EUR  300 approve    300 approve    300 approve    OK
+   10000 GBP  250 approve    250 approve    250 approve    OK
+   45000 IDR  1125 approve   1125 approve   1125 approve   OK
+   99999 USD  2500 approve   2500 approve   2500 approve   OK
+  100000 USD  2000 approve   2000 approve   2000 approve   OK
+  250000 EUR  5000 approve   5000 approve   5000 approve   OK
+  500000 USD  10000 review   10000 review   10000 review   OK
+    1200 XXX  36 review      36 review      36 review      OK
+  750000 GBP  15000 review   15000 review   15000 review   OK
+ALL MATCH

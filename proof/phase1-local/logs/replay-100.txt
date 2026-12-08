@@ -1,0 +1,8 @@
+idempotency key: replay-f93d5549-6428-42a3-8dff-019261b84d7d
+requests sent: 100
+accepted as new: 1
+answered as duplicate: 99
+ledger rows for key: 1
+outbox events for key: 1
+kafka events on payments.received for key: 1
+RESULT: 1 ledger row, 1 event

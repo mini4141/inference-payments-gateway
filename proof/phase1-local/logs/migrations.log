@@ -1,0 +1,7 @@
+gateway-1    | INFO [alembic.runtime.migration] Context impl MySQLImpl.
+gateway-1    | INFO [alembic.runtime.migration] Will assume non-transactional DDL.
+inference-1  | INFO [alembic.runtime.migration] Context impl PostgresqlImpl.
+gateway-1    | INFO [alembic.runtime.migration] Running upgrade  -> 0001, ledger, outbox, dead_letter
+inference-1  | INFO [alembic.runtime.migration] Will assume transactional DDL.
+inference-1  | INFO [alembic.runtime.migration] Running upgrade  -> 0001, model registry
+inference-1  | {"ts": "2026-12-08T03:52:00", "level": "INFO", "logger": "inference", "msg": "model registered", "model": "payment-risk", "version": "1.0.0"}

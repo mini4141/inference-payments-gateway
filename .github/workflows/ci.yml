@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: |
+          pip install ruff==0.8.4
+          ruff check services tests legacy migrations --select E9,F
+      - name: Unit tests, integration tests (compose) and legacy comparison
+        run: ./scripts/test-all.sh
+      - name: Helm lint
+        uses: azure/setup-helm@v4
+      - run: helm lint deploy/helm
+      - name: Terraform validate
+        uses: hashicorp/setup-terraform@v3
+      - run: |
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: proof/phase1-local/tests

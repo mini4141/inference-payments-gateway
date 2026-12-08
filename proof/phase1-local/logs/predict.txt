@@ -1,0 +1,2 @@
+POST /v1/predict -> {"score": 0.9984, "model": "payment-risk", "model_version": "1.0.0"}
+GET /models (postgres registry) -> [{"id": 1, "name": "payment-risk", "version": "1.0.0", "metrics": {"version": "1.0.0", "auc": 0.9736, "rows": 2000}}]

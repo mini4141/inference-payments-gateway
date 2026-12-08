@@ -1,0 +1,7 @@
+gatewayImage: gateway:local
+inferenceImage: inference:local
+redpandaImage: docker.redpanda.com/redpandadata/redpanda:v24.2.7
+secretName: ipg-env
+callback:
+  maxAttempts: "3"
+  backoffBaseSeconds: "0.2"
