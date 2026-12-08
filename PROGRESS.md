@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cloud resources first created: (not yet)
+Cloud resources first created: 2026-12-08T03:56Z (hard limit 2 hours, destroy no later than 05:56Z)
 
 ## Disk baseline (operation 4, 2026-12-08)
 
