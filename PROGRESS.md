@@ -43,3 +43,8 @@ Coverage matrix (SPECS §2)
 ## Notes
 - Phase 2 window: 2026-12-08 03:56Z to destroy complete 04:27Z (under 1 hour). Smoke tests 5 passed on the load balancer URL.
 - Phase 3: `destroy.sh` removed 30 resources, `verify-destroyed.sh` exit 0.
+
+## Follow-up 2026-12-10: legacy round two
+- [x] `legacy/fees.php`, `settle.pl`, `sig.php` and Python ports `gateway/fees.py`, `signature.py`
+- [x] 8 new unit tests (17 unit total); `legacy/characterize.py` 873 cases, ALL MATCH; proof logs and screenshot 11 updated
+- Integration tests and the cloud run were not repeated: no gateway behaviour changed.

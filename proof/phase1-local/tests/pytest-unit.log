@@ -1,21 +1,27 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
-cachedir: .pytest_cache
-rootdir: /work
+rootdir: /w
 configfile: pytest.ini
-plugins: asyncio-0.25.0, anyio-4.16.0
+plugins: asyncio-0.25.0
 asyncio: mode=Mode.AUTO, asyncio_default_fixture_loop_scope=function
-collecting ... collected 9 items
+collecting ... collected 17 items
 
-tests/unit/test_keys.py::test_valid_key_and_redis_key PASSED             [ 11%]
-tests/unit/test_keys.py::test_invalid_key[None] PASSED                   [ 22%]
-tests/unit/test_keys.py::test_invalid_key[] PASSED                       [ 33%]
-tests/unit/test_keys.py::test_invalid_key[short] PASSED                  [ 44%]
-tests/unit/test_keys.py::test_invalid_key[has space in it] PASSED        [ 55%]
-tests/unit/test_keys.py::test_invalid_key[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 66%]
-tests/unit/test_keys.py::test_backoff_is_exponential PASSED              [ 77%]
-tests/unit/test_rules.py::test_fee_tiers PASSED                          [ 88%]
-tests/unit/test_rules.py::test_decision_and_output_format PASSED         [100%]
+tests/unit/test_fees.py::test_tiers_and_fixed_fee PASSED                 [  5%]
+tests/unit/test_fees.py::test_tier_edges_use_the_currency_unit PASSED    [ 11%]
+tests/unit/test_fees.py::test_volume_discount PASSED                     [ 17%]
+tests/unit/test_fees.py::test_minimum_cap_and_unsupported PASSED         [ 23%]
+tests/unit/test_fees.py::test_settlement_groups_skips_bad_lines_and_sorts PASSED [ 29%]
+tests/unit/test_keys.py::test_valid_key_and_redis_key PASSED             [ 35%]
+tests/unit/test_keys.py::test_invalid_key[None] PASSED                   [ 41%]
+tests/unit/test_keys.py::test_invalid_key[] PASSED                       [ 47%]
+tests/unit/test_keys.py::test_invalid_key[short] PASSED                  [ 52%]
+tests/unit/test_keys.py::test_invalid_key[has space in it] PASSED        [ 58%]
+tests/unit/test_keys.py::test_invalid_key[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 64%]
+tests/unit/test_keys.py::test_backoff_is_exponential PASSED              [ 70%]
+tests/unit/test_rules.py::test_fee_tiers PASSED                          [ 76%]
+tests/unit/test_rules.py::test_decision_and_output_format PASSED         [ 82%]
+tests/unit/test_signature.py::test_valid_and_rotated_secret PASSED       [ 88%]
+tests/unit/test_signature.py::test_replay_window_is_300_seconds PASSED   [ 94%]
+tests/unit/test_signature.py::test_bad_inputs PASSED                     [100%]
 
-------------------- generated xml file: /out/pytest-unit.xml -------------------
-============================== 9 passed in 0.21s ===============================
+============================== 17 passed in 0.82s ==============================

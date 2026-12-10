@@ -6,17 +6,17 @@ Each artifact on one line, with what it proves.
 
 | Artifact | Proves |
 |---|---|
-| phase1-local/tests/pytest-unit.xml, .log | Unit tests: legacy rule port, idempotency key rules, backoff |
+| phase1-local/tests/pytest-unit.xml, .log | 17 unit tests: legacy rule, fee engine, settlement and signature ports, idempotency key rules, backoff |
 | phase1-local/tests/pytest-integration.xml, .log | Compose integration: webhook to ledger to Kafka to callback, dead letter, predict |
 | phase1-local/logs/replay-100.txt | Headline: the same webhook sent 100 times gives 1 ledger row and 1 event |
 | phase1-local/logs/kafka-consume.txt | The single event read back from the Kafka topic |
 | phase1-local/logs/dead-letter.txt | A failing callback ends in the dead-letter table after 3 attempts |
 | phase1-local/logs/predict.txt | Prediction with model version, and the model row in the Postgres registry |
 | phase1-local/logs/migrations.log | Alembic upgrades on MySQL and Postgres |
-| phase1-local/logs/legacy-compare.txt | PHP, Perl and Python rule give identical output on 10 inputs |
+| phase1-local/logs/legacy-compare.txt | PHP, Perl and Python rule give identical output on 10 inputs; fee engine, settlement and signature port match on 873 more |
 | phase1-local/screenshots/01-openapi.png, 02-inference-openapi.png | FastAPI OpenAPI pages |
 | phase1-local/screenshots/03-ledger.png | Ledger read through the API |
-| phase1-local/screenshots/04..10 | The logs above as screenshots |
+| phase1-local/screenshots/04..11 | The logs above as screenshots (11 is the legacy characterization run) |
 
 ## Phase 2: cloud (AWS, ap-southeast-2)
 

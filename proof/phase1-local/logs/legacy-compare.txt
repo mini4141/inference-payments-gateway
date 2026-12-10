@@ -10,3 +10,8 @@
     1200 XXX  36 review      36 review      36 review      OK
   750000 GBP  15000 review   15000 review   15000 review   OK
 ALL MATCH
+
+fees.php vs fees.py: 827 cases
+settle.pl vs settle(): 30 batches
+sig.php vs verify(): 16 cases
+ALL MATCH

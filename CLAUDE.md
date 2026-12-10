@@ -125,7 +125,7 @@ proof/
 
 - Headline behaviour: the same webhook (same idempotency key) sent 100 times creates one ledger row and one Kafka event. Show it in a test and a log.
 - Retry policy for outbound callbacks: exponential backoff with a dead-letter table. One happy path plus one forced failure is enough.
-- The PHP and Perl legacy scripts are tiny samples in `legacy/`. `docs/MIGRATION.md` explains the logic that was extracted and the Python port.
+- The PHP and Perl legacy scripts in `legacy/` are small samples (the first rule) plus a second round (fee engine, settlement batch, signature check) added 2026-12-10. `docs/MIGRATION.md` explains the logic that was extracted and the Python port.
 - The model is trained at build time on a bundled toy dataset. No real payment data and no paid APIs.
 
 ## 12. Definition of done

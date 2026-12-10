@@ -7,7 +7,7 @@ Async Python gateway that takes payment webhooks and serves ML inference. Replay
 - Gateway: FastAPI, AsyncIO, Redis idempotency keys, MySQL ledger with an outbox, Kafka (Redpanda) events
 - Callback worker: retries with exponential backoff, dead-letter table
 - Inference service: scikit-learn model, registry in PostgreSQL
-- Legacy PHP and Perl rule ported to Python (`docs/MIGRATION.md`)
+- Legacy PHP and Perl code ported to Python: a fee rule, a fee engine, a settlement batch and a webhook signature check, checked with a characterization run (`docs/MIGRATION.md`)
 - Terraform for EKS, RDS (MySQL and Postgres), ElastiCache Redis, ECR and S3; Helm chart for the workloads
 
 ```mermaid
